@@ -1,12 +1,12 @@
-# AprendUp — Acompañamiento educativo inteligente con AWS
+# AprendArg — Acompañamiento educativo inteligente con AWS
 
 > Proyecto presentado en **Hackathon AWS desde cero** — Categoría: **Reto 3: Impacto Social**
 
 ## ¿Qué es AprendUp?
-**AprendUp** es una plataforma web educativa asistida por Inteligencia Artificial (**Amazon Bedrock**) diseñada para ayudar a docentes y estudiantes de **5º a 7º grado** a detectar dificultades de aprendizaje a tiempo y acompañar paso a paso el refuerzo de contenidos escolares.
+**AprendArg** es una plataforma web educativa asistida por Inteligencia Artificial (**Amazon Bedrock**) diseñada para ayudar a docentes y estudiantes de **5º a 7º grado** a detectar dificultades de aprendizaje a tiempo y acompañar paso a paso el refuerzo de contenidos escolares.
 
 ## El problema que resuelve
-En el aula, muchos estudiantes arrastran dificultades en temas clave (como fracciones o comprensión lectora) sin que el docente cuente con el tiempo suficiente para analizar evaluación por evaluación y preparar refuerzos diferenciados. **AprendUp** transforma las respuestas de clase en métricas claras, actividades guiadas paso a paso y un informe pedagógico listo para actuar.
+En el aula, muchos estudiantes arrastran dificultades en temas clave (como fracciones o comprensión lectora) sin que el docente cuente con el tiempo suficiente para analizar evaluación por evaluación y preparar refuerzos diferenciados. **AprendArg** transforma las respuestas de clase en métricas claras, actividades guiadas paso a paso y un informe pedagógico listo para actuar.
 
 ## Funcionalidades principales
 - **Registro rápido de evaluaciones (`POST /respuestas`):** Carga ágil de respuestas por curso, materia y tema.
