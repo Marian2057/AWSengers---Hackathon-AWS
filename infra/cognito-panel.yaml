@@ -1,0 +1,48 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: JIA - login del panel para autoridades (Cognito User Pool)
+
+Resources:
+  PanelUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: jia-panel-autoridades
+      UserPoolTier: LITE                 # nivel gratuito hasta 10.000 usuarios activos/mes
+      UsernameAttributes: [email]
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true   # nadie se registra solo: los usuarios los crea el equipo
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireUppercase: false
+          RequireSymbols: false
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: admin_only
+            Priority: 1
+
+  PanelUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      UserPoolId: !Ref PanelUserPool
+      ClientName: jia-frontend
+      GenerateSecret: false              # app de navegador: no puede guardar secretos
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      IdTokenValidity: 8
+      AccessTokenValidity: 8
+      TokenValidityUnits:
+        IdToken: hours
+        AccessToken: hours
+
+Outputs:
+  UserPoolId:
+    Value: !Ref PanelUserPool
+  UserPoolClientId:
+    Value: !Ref PanelUserPoolClient
+  # El Integrante 1 usa este issuer para el autorizador JWT de la HTTP API
+  Issuer:
+    Value: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${PanelUserPool}"
