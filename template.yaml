@@ -1,0 +1,128 @@
+```yaml
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: JIA - Backend serverless (API Gateway + Lambda + DynamoDB + Bedrock)
+
+
+Parameters:
+  ModeloBedrock:
+    Type: String
+    Default: amazon.nova-lite-v1:0
+    Description: >
+      ID del modelo o del perfil de inferencia de Bedrock. Confirmalo en la
+      consola (Bedrock > Model catalog). Algunos modelos exigen el prefijo
+      de perfil de inferencia, por ejemplo "us.".
+
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures: [arm64]
+    Timeout: 15
+    MemorySize: 256
+    Environment:
+      Variables:
+        TABLA_RESPUESTAS: !Ref TablaRespuestas
+  Api:
+    Cors:
+      AllowMethods: "'GET,POST,OPTIONS'"
+      AllowHeaders: "'Content-Type,Authorization'"
+      AllowOrigin: "'*'"
+
+
+Resources:
+  TablaRespuestas:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+        - AttributeName: comuna
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: por-comuna
+          KeySchema:
+            - AttributeName: comuna
+              KeyType: HASH
+            - AttributeName: sk
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      StreamSpecification:
+        StreamViewType: NEW_IMAGE
+
+
+  RegistrarFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/functions/registrar/
+      Handler: app.handler
+      Policies:
+        - DynamoDBWritePolicy:
+            TableName: !Ref TablaRespuestas
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /respuestas
+            Method: post
+
+
+  MetricasFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: backend/functions/metricas/
+      Handler: app.handler
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref TablaRespuestas
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /metricas
+            Method: get
+
+
+  InformeFn:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ia/informe/
+      Handler: app.handler
+      Timeout: 60
+      MemorySize: 512
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModeloBedrock
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+                - bedrock:InvokeModelWithResponseStream
+              Resource: "*"
+      Events:
+        Api:
+          Type: Api
+          Properties:
+            Path: /informe
+            Method: post
+
+
+Outputs:
+  ApiUrl:
+    Description: URL base de la API (va en VITE_API_URL del frontend)
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod"
+  TablaRespuestasNombre:
+    Value: !Ref TablaRespuestas
+  TablaRespuestasStreamArn:
+    Value: !GetAtt TablaRespuestas.StreamArn
+```
