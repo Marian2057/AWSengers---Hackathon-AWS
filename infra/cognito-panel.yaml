@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: JIA - login del panel para autoridades (Cognito User Pool)
+Description: AprendArg - login del panel para autoridades (Cognito User Pool)
 
 Resources:
   PanelUserPool:
