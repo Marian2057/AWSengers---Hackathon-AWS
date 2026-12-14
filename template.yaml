@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: JIA - Backend serverless (API Gateway + Lambda + DynamoDB + Bedrock)
+Description: AprendArg - Backend serverless (API Gateway + Lambda + DynamoDB + Bedrock)
 
 
 Parameters:
