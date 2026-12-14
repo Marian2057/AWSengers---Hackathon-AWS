@@ -20,7 +20,7 @@ Escuelas y autoridades educativas suelen carecer de datos territoriales en tiemp
 ## Arquitectura AWS
 La infraestructura está desplegada en **AWS (`us-east-2` - Ohio)** bajo un enfoque 100% serverless e Infraestructura como Código (AWS SAM y CloudFormation):
 
-![Arquitectura de la solución AprendArg en AWS](docs/Diagrama-AprendArg-Hackthon.jpeg)
+![Arquitectura de la solución AprendArg en AWS](docs/Diagrama-AprendArg-Hackathon.jpeg)
 
 ### Componentes Principales
 - **Frontend:** React + Vite (`frontend/`), alojado en **Amazon S3** privado y distribuido mediante **Amazon CloudFront** con Origin Access Control (`infra/frontend-hosting.yaml`).
