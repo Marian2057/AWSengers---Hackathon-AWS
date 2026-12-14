@@ -40,8 +40,9 @@ Response 200:
 Genera el informe pedagógico con Amazon Bedrock.
 
 Request: `{"materia": "matematica", "nivel": "5", "porComuna": [ ...igual que en /metricas... ]}`
-Response 200: `{"informe": "Estimadas autoridades y docentes: ...", "modelo": "..."}`
-Errores: `400` datos inválidos · `502` falla de Bedrock.
+Response 200: `{"informe": "Estimadas autoridades y docentes: ...", "modelo": "...", "proveedor": "bedrock"}`
+`proveedor` dice quién lo escribió: `bedrock` (Nova Lite), `gemini` (respaldo si Bedrock falla) o `plantilla` (último recurso, sin IA). Siempre responde 200 si los datos son válidos.
+Errores: `400` datos inválidos.
 
 ## POST /refuerzos  (Día 3)
 Request: `{"materia": "matematica", "nivel": "5", "comuna": "1", "contenido": "fracciones"}`
