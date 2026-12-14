@@ -21,7 +21,7 @@ Parameters:
       sin respaldo Gemini (se usa directo la plantilla).
   ModeloGemini:
     Type: String
-    Default: gemini-flash-latest
+    Default: gemini-3.5-flash-lite
     Description: Modelo de Gemini que se usa si Bedrock falla.
 
 
