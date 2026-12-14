@@ -1,4 +1,3 @@
-```yaml
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: JIA - Backend serverless (API Gateway + Lambda + DynamoDB + Bedrock)
@@ -7,11 +6,23 @@ Description: JIA - Backend serverless (API Gateway + Lambda + DynamoDB + Bedrock
 Parameters:
   ModeloBedrock:
     Type: String
-    Default: amazon.nova-lite-v1:0
+    Default: us.amazon.nova-lite-v1:0
     Description: >
       ID del modelo o del perfil de inferencia de Bedrock. Confirmalo en la
       consola (Bedrock > Model catalog). Algunos modelos exigen el prefijo
       de perfil de inferencia, por ejemplo "us.".
+  GeminiApiKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+    Description: >
+      API key de Google AI Studio para el respaldo con Gemini. Se pasa al
+      desplegar (--parameter-overrides), nunca se escribe en el repo. Vacío =
+      sin respaldo Gemini (se usa directo la plantilla).
+  ModeloGemini:
+    Type: String
+    Default: gemini-flash-latest
+    Description: Modelo de Gemini que se usa si Bedrock falla.
 
 
 Globals:
@@ -79,7 +90,7 @@ Resources:
   MetricasFn:
     Type: AWS::Serverless::Function
     Properties:
-      CodeUri: backend/functions/metricas/
+      CodeUri: backend/functions/metrics/
       Handler: app.handler
       Policies:
         - DynamoDBReadPolicy:
@@ -102,6 +113,8 @@ Resources:
       Environment:
         Variables:
           MODEL_ID: !Ref ModeloBedrock
+          GEMINI_API_KEY: !Ref GeminiApiKey
+          GEMINI_MODEL: !Ref ModeloGemini
       Policies:
         - Statement:
             - Effect: Allow
@@ -125,4 +138,3 @@ Outputs:
     Value: !Ref TablaRespuestas
   TablaRespuestasStreamArn:
     Value: !GetAtt TablaRespuestas.StreamArn
-```
