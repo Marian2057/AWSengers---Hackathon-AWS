@@ -26,12 +26,12 @@ La infraestructura está desplegada en **AWS (`us-east-2` - Ohio)** bajo un enfo
 - **Frontend:** React + Vite (`frontend/`), alojado en **Amazon S3** privado y distribuido mediante **Amazon CloudFront** con Origin Access Control (`infra/frontend-hosting.yaml`).
 - **Autenticación:** **Amazon Cognito** (`infra/cognito-panel.yaml`) para el acceso protegido al panel de docentes y autoridades.
 - **API & Lógica Serverless:** **Amazon API Gateway** + **AWS Lambda** (Python 3.12) definidos en `template.yaml`:
-  - `backend/functions/registrar` (`POST /respuestas`): registro y validación de datos del aula[cite: 8].
-  - `backend/functions/metrics` (`GET /metricas`): cálculo y agregación de métricas por curso y tema[cite: 8].
-  - `ia/informe` (`POST /informe`): generación automática de informes pedagógicos (fortalezas, dificultades y actividades sugeridas)[cite: 8].
-- **Base de Datos:** **Amazon DynamoDB** para almacenamiento de respuestas y resultados[cite: 8].
+  - `backend/functions/registrar` (`POST /respuestas`): registro y validación de datos del aula.
+  - `backend/functions/metrics` (`GET /metricas`): cálculo y agregación de métricas por curso y tema.
+  - `ia/informe` (`POST /informe`): generación automática de informes pedagógicos (fortalezas, dificultades y actividades sugeridas).
+- **Base de Datos:** **Amazon DynamoDB** para almacenamiento de respuestas y resultados.
 - **Inteligencia Artificial Generativa:** **Amazon Bedrock (Amazon Nova Lite)** como motor principal, con fallback automático resiliente hacia **Google Gemini API** ante límites de cuota (`ThrottlingException` / `AccessDeniedException`).
-- **Observabilidad:** **Amazon CloudWatch** para logs y métricas de ejecución de las funciones Lambda[cite: 8].
+- **Observabilidad:** **Amazon CloudWatch** para logs y métricas de ejecución de las funciones Lambda.
 
 ## Estructura del Repositorio
 
@@ -66,3 +66,4 @@ La infraestructura está desplegada en **AWS (`us-east-2` - Ohio)** bajo un enfo
 │   └── probar-api.sh         # Pruebas de integración contra los endpoints
 │   ├── seed_datos.py         # Script para poblar DynamoDB con datos de ejemplo
 └── template.yaml             # Plantilla principal AWS SAM (API Gateway, Lambdas, DynamoDB)
+
