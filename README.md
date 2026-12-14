@@ -7,7 +7,7 @@ Proyecto presentado en **Hackathon AWS desde cero** — Categoría: **Reto 3: Im
 
 ## El problema que resuelve
 Escuelas y autoridades educativas suelen carecer de datos territoriales en tiempo real sobre dónde se concentran las dificultades en materias clave (como fracciones o comprensión lectora). AprendArg transforma las respuestas anónimas de juegos didácticos en métricas por grado y comuna, actividades de refuerzo diferenciadas y un informe pedagógico listo para actuar.
-![El problema pedagógico en el aula](docs/problema.png)
+![El problema pedagógico en el aula](docs/problema.jpeg)
 
 **AprendArg** resuelve esta brecha centralizando los registros del aula y generando en segundos métricas por curso/tema junto con orientación pedagógica personalizada para cada docente.
 
