@@ -67,3 +67,41 @@ La infraestructura está desplegada en **AWS (`us-east-2` - Ohio)** bajo un enfo
 │   ├── seed_datos.py         # Script para poblar DynamoDB con datos de ejemplo
 └── template.yaml             # Plantilla principal AWS SAM (API Gateway, Lambdas, DynamoDB)
 
+````
+
+## Despliegue Rápido (AWS CloudShell / CLI)
+
+### 1. Backend Serverless (SAM)
+```bash
+sam build
+sam deploy --guided --region us-east
+
+```
+
+### 2. Autenticación y Frontend
+````Bash
+bash scripts/deploy-cognito.sh
+bash scripts/deploy-frontend.sh
+````
+
+### 3. Carga de datos de prueba y verificación
+````Bash
+python3 seed_datos.py
+bash scripts/probar-api.sh
+````
+
+## Documentación de la API
+El detalle de los payloads de entrada, respuestas JSON y códigos de estado de cada endpoint se encuentra en docs/api.md.
+
+## Vista Previa de la Aplicación
+* Aplicación desplegada (CloudFront): https://d1n9h028wfr1pp.cloudfront.net
+* Video de demostración: https://drive.google.com/file/d/1nth1GoS0CxxHjQhR6PsIVZNYZey5LdD5/view?usp=sharing.
+
+| Panel de Métricas Territoriales | Informe Pedagógico Generado con IA |
+| :---: | :---: |
+| ![Panel de métricas por comuna y grado](docs/panel-metricas.jpeg) | ![Informe pedagógico generado con IA](docs/informe-ia.jpeg) 
+
+## Equipo
+AWSengers — Hackathon CódigoFacilito + AWS (Región us-east-2)
+
+|
