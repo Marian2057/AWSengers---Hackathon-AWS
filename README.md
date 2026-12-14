@@ -64,5 +64,5 @@ La infraestructura está desplegada en **AWS (`us-east-2` - Ohio)** bajo un enfo
 │   ├── deploy-cognito.sh     # Despliegue de autenticación
 │   ├── deploy-frontend.sh    # Build y subida del frontend a S3/CloudFront
 │   └── probar-api.sh         # Pruebas de integración contra los endpoints
-├── seed_datos.py             # Script para poblar DynamoDB con datos de ejemplo
+│   ├── seed_datos.py         # Script para poblar DynamoDB con datos de ejemplo
 └── template.yaml             # Plantilla principal AWS SAM (API Gateway, Lambdas, DynamoDB)
